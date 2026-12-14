@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Ekip 11 · Canlı Sınıf Anketi</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #FAF9F6;
+      color: #141414;
+      min-height: 100vh;
+      padding: 20px 16px 40px;
+      line-height: 1.45;
+    }
+    .wrap { max-width: 480px; margin: 0 auto; }
+    .top-rule { height: 4px; width: 100%; background: #002060; margin-bottom: 18px; }
+    .kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #C00000; margin-bottom: 6px; }
+    h1 { font-size: 26px; font-weight: 700; color: #002060; line-height: 1.18; margin-bottom: 6px; }
+    .sub { font-size: 14px; color: #5C6470; margin-bottom: 22px; }
+    .q-block { border-top: 1px solid #DFE3E8; padding: 18px 0; }
+    .q-num { font-size: 12px; font-weight: 700; color: #5C6470; margin-bottom: 4px; }
+    .q-title { font-size: 17px; font-weight: 600; color: #141414; margin-bottom: 12px; }
+    .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .opt {
+      appearance: none;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 13px 12px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #141414;
+      cursor: pointer;
+      text-align: center;
+      transition: border-color .15s, background .15s, color .15s;
+    }
+    .opt.selected {
+      background: #002060;
+      border-color: #002060;
+      color: #FFFFFF;
+    }
+    .submit-btn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 6px;
+      background: #C00000;
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .submit-btn:disabled { background: #CBD5E1; color: #64748B; cursor: not-allowed; }
+    .err { color: #C00000; font-size: 13px; margin-top: 10px; display: none; }
+    #results-view { display: none; }
+    .done-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #002060;
+      border-left: 3px solid #C00000;
+      padding-left: 10px;
+      margin-bottom: 14px;
+    }
+    .metric { margin-bottom: 16px; }
+    .metric-head { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .bar-bg { height: 10px; background: #E5E7EB; border-radius: 2px; overflow: hidden; }
+    .bar-fill { height: 100%; background: #002060; width: 0%; transition: width .35s ease; }
+    .bar-fill.crimson { background: #C00000; }
+    .stack-bar { display: flex; height: 12px; border-radius: 2px; overflow: hidden; background: #E5E7EB; margin-top: 6px; }
+    .stack-legend { display: flex; flex-wrap: wrap; gap: 10px 14px; font-size: 12px; color: #475569; margin-top: 8px; }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+    .insight {
+      margin-top: 18px;
+      padding: 14px 16px;
+      background: #FFFFFF;
+      border-left: 3px solid #002060;
+      border-top: 1px solid #E5E7EB;
+      border-right: 1px solid #E5E7EB;
+      border-bottom: 1px solid #E5E7EB;
+      font-size: 14px;
+      color: #141414;
+    }
+    .insight strong { color: #002060; }
+    .foot { margin-top: 26px; padding-top: 14px; border-top: 1px solid #E5E7EB; font-size: 12px; color: #64748B; display: flex; justify-content: space-between; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-rule"></div>
+    <div class="kicker">Ekip 11 · Bilgisayara Giriş (YBS)</div>
+    <h1>Canlı Sınıf Anketi</h1>
+    <p class="sub">Dijital Oyun ve E-Spor sunumu — 3 hızlı soru (yaklaşık 10 saniye).</p>
+
+    <div id="vote-view">
+      <div class="q-block">
+        <div class="q-num">SORU 1 / 3</div>
+        <div class="q-title">Son 1 haftada dijital oyun oynadın mı?</div>
+        <div class="opts">
+          <button type="button" class="opt" data-q="q1" data-v="1">Evet</button>
+          <button type="button" class="opt" data-q="q1" data-v="0">Hayır</button>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-num">SORU 2 / 3</div>
+        <div class="q-title">E-spor maçı veya oyun yayını izliyor musun?</div>
+        <div class="opts">
+          <button type="button" class="opt" data-q="q2" data-v="1">Evet</button>
+          <button type="button" class="opt" data-q="q2" data-v="0">Hayır</button>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-num">SORU 3 / 3</div>
+        <div class="q-title">En sık hangi platformda oynuyorsun?</div>
+        <div class="opts">
+          <button type="button" class="opt" data-q="plat" data-v="mobil">Mobil</button>
+          <button type="button" class="opt" data-q="plat" data-v="pc">Bilgisayar (PC)</button>
+          <button type="button" class="opt" data-q="plat" data-v="konsol">Konsol</button>
+          <button type="button" class="opt" data-q="plat" data-v="yok">Oynamıyorum</button>
+        </div>
+      </div>
+
+      <button type="button" id="submit-btn" class="submit-btn" disabled>Yanıtımı Gönder</button>
+      <div id="err-msg" class="err">Bağlantı kurulamadı. Lütfen tekrar deneyin.</div>
+    </div>
+
+    <div id="results-view">
+      <div class="done-badge">Yanıtın canlı analize eklendi · <span id="res-total">0</span> katılımcı</div>
+
+      <div class="metric">
+        <div class="metric-head"><span>Son hafta oyun oynayanlar</span><span id="res-q1">%0</span></div>
+        <div class="bar-bg"><div id="bar-q1" class="bar-fill"></div></div>
+      </div>
+
+      <div class="metric">
+        <div class="metric-head"><span>E-spor / oyun yayını izleyenler</span><span id="res-q2">%0</span></div>
+        <div class="bar-bg"><div id="bar-q2" class="bar-fill crimson"></div></div>
+      </div>
+
+      <div class="metric">
+        <div class="metric-head"><span>Platform dağılımı</span><span id="res-top-plat">—</span></div>
+        <div class="stack-bar">
+          <div id="st-mobil" style="background:#002060; width:0%;"></div>
+          <div id="st-pc" style="background:#C00000; width:0%;"></div>
+          <div id="st-konsol" style="background:#64748B; width:0%;"></div>
+          <div id="st-yok" style="background:#CBD5E1; width:0%;"></div>
+        </div>
+        <div class="stack-legend">
+          <span><i class="dot" style="background:#002060"></i>Mobil <strong id="lg-mobil">%0</strong></span>
+          <span><i class="dot" style="background:#C00000"></i>PC <strong id="lg-pc">%0</strong></span>
+          <span><i class="dot" style="background:#64748B"></i>Konsol <strong id="lg-konsol">%0</strong></span>
+          <span><i class="dot" style="background:#CBD5E1"></i>Yok <strong id="lg-yok">%0</strong></span>
+        </div>
+      </div>
+
+      <div class="insight" id="res-insight">Canlı veriler yükleniyor...</div>
+    </div>
+
+    <div class="foot">
+      <span>Atatürk Üniversitesi İİBF · YBS</span>
+      <span>Anonim · Oturum gerektirmez</span>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const TOPIC = params.get('oda') || 'atauni-ybs-ekip11-espor-2026';
+    const NTFY_URL = 'https://ntfy.sh/' + encodeURIComponent(TOPIC);
+    const ans = { q1: null, q2: null, plat: null };
+
+    function getVoterId() {
+      let id = localStorage.getItem('ekip11_vid_' + TOPIC);
+      if (!id) {
+        id = 'v_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+        localStorage.setItem('ekip11_vid_' + TOPIC, id);
+      }
+      return id;
+    }
+
+    document.querySelectorAll('.opt').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const q = btn.dataset.q;
+        ans[q] = btn.dataset.v;
+        document.querySelectorAll('.opt[data-q="' + q + '"]').forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        if (q === 'q1' && ans.q1 === '0' && ans.plat === null) {
+          ans.plat = 'yok';
+          document.querySelectorAll('.opt[data-q="plat"]').forEach((b) => b.classList.toggle('selected', b.dataset.v === 'yok'));
+        }
+        document.getElementById('submit-btn').disabled = !(ans.q1 !== null && ans.q2 !== null && ans.plat !== null);
+      });
+    });
+
+    function buildInsight(stats) {
+      if (stats.n === 0) return 'Henüz yanıt gelmedi.';
+      const p1 = Math.round((stats.q1 / stats.n) * 100);
+      const p2 = Math.round((stats.q2 / stats.n) * 100);
+      const players = stats.mobil + stats.pc + stats.konsol;
+      let platNote = '';
+      if (players > 0) {
+        const pm = Math.round((stats.mobil / players) * 100);
+        const pp = Math.round((stats.pc / players) * 100);
+        const pk = Math.round((stats.konsol / players) * 100);
+        if (pm >= pp && pm >= pk) {
+          platNote = ' Oynayanlarda Mobil %' + pm + ' ile lider (küresel pazar payı %49).';
+        } else if (pp >= pm && pp >= pk) {
+          platNote = ' Oynayanlarda PC %' + pp + ' ile öne çıkıyor (küresel mobil trendinden ayrışıyor).';
+        } else {
+          platNote = ' Oynayanlarda Konsol %' + pk + ' ile ilk sırada.';
+        }
+      }
+      return '<strong>Canlı Sınıf Özeti (' + stats.n + ' kişi):</strong> Katılımcıların %' + p1 + '\'i son hafta oyun oynadı, %' + p2 + '\'si e-spor veya yayın izliyor.' + platNote;
+    }
+
+    function renderStats(votesMap) {
+      const vals = Array.from(votesMap.values());
+      const s = { n: vals.length, q1: 0, q2: 0, mobil: 0, pc: 0, konsol: 0, yok: 0 };
+      vals.forEach((v) => {
+        if (Number(v.q1) === 1) s.q1++;
+        if (Number(v.q2) === 1) s.q2++;
+        if (s[v.plat] !== undefined) s[v.plat]++;
+      });
+      const pct = (c) => (s.n ? Math.round((c / s.n) * 100) : 0);
+      document.getElementById('res-total').textContent = s.n;
+      document.getElementById('res-q1').textContent = '%' + pct(s.q1);
+      document.getElementById('res-q2').textContent = '%' + pct(s.q2);
+      document.getElementById('bar-q1').style.width = pct(s.q1) + '%';
+      document.getElementById('bar-q2').style.width = pct(s.q2) + '%';
+      ['mobil', 'pc', 'konsol', 'yok'].forEach((k) => {
+        const p = pct(s[k]);
+        document.getElementById('st-' + k).style.width = p + '%';
+        document.getElementById('lg-' + k).textContent = '%' + p;
+      });
+      const names = { mobil: 'Mobil', pc: 'PC', konsol: 'Konsol', yok: 'Oynamıyorum' };
+      const top = ['mobil', 'pc', 'konsol', 'yok'].sort((a, b) => s[b] - s[a])[0];
+      document.getElementById('res-top-plat').textContent = s.n ? names[top] + ' önde' : '—';
+      document.getElementById('res-insight').innerHTML = buildInsight(s);
+    }
+
+    async function fetchAndRender() {
+      try {
+        const res = await fetch(NTFY_URL + '/json?poll=1&since=12h');
+        const text = await res.text();
+        const lines = text.trim().split('\n').filter(Boolean);
+        let resetTs = 0;
+        const events = [];
+        lines.forEach((line) => {
+          try {
+            const env = JSON.parse(line);
+            if (!env.message) return;
+            const p = JSON.parse(env.message);
+            if (p.type === 'reset' && p.ts > resetTs) resetTs = p.ts;
+            if (p.type === 'vote') events.push(p);
+          } catch (e) {}
+        });
+        const map = new Map();
+        events.forEach((ev) => { if ((ev.ts || 0) >= resetTs && ev.id) map.set(ev.id, ev); });
+        renderStats(map);
+      } catch (e) {}
+    }
+
+    document.getElementById('submit-btn').addEventListener('click', async () => {
+      const btn = document.getElementById('submit-btn');
+      const err = document.getElementById('err-msg');
+      err.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = 'Gönderiliyor...';
+      const payload = {
+        type: 'vote',
+        id: params.get('test') === '1' ? ('t_' + Math.random().toString(36).slice(2, 9)) : getVoterId(),
+        q1: Number(ans.q1),
+        q2: Number(ans.q2),
+        plat: ans.plat,
+        ts: Date.now()
+      };
+      try {
+        const r = await fetch(NTFY_URL, { method: 'POST', body: JSON.stringify(payload) });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        document.getElementById('vote-view').style.display = 'none';
+        document.getElementById('results-view').style.display = 'block';
+        await fetchAndRender();
+        setInterval(fetchAndRender, 4000);
+      } catch (e) {
+        err.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Yanıtımı Gönder';
+      }
+    });
+  </script>
+</body>
+</html>
