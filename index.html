@@ -3,42 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Ekip 11 · Canlı Sınıf Anketi</title>
+  <title>Ekip 11, Canlı Sınıf Anketi</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: #FAF9F6;
-      color: #141414;
+      background: #FAF8F5;
+      color: #1F1E1C;
       min-height: 100vh;
       padding: 20px 16px 40px;
-      line-height: 1.45;
+      line-height: 1.48;
     }
     .wrap { max-width: 480px; margin: 0 auto; }
-    .top-rule { height: 4px; width: 100%; background: #002060; margin-bottom: 18px; }
-    .kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #C00000; margin-bottom: 6px; }
-    h1 { font-size: 26px; font-weight: 700; color: #002060; line-height: 1.18; margin-bottom: 6px; }
-    .sub { font-size: 14px; color: #5C6470; margin-bottom: 22px; }
-    .q-block { border-top: 1px solid #DFE3E8; padding: 18px 0; }
-    .q-num { font-size: 12px; font-weight: 700; color: #5C6470; margin-bottom: 4px; }
-    .q-title { font-size: 17px; font-weight: 600; color: #141414; margin-bottom: 12px; }
+    .top-rule { height: 4px; width: 100%; background: #3A5338; margin-bottom: 18px; }
+    .kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #3A5338; margin-bottom: 6px; }
+    h1 { font-size: 27px; font-weight: 700; color: #1F1E1C; line-height: 1.18; margin-bottom: 6px; }
+    .sub { font-size: 14px; color: #5E5A54; margin-bottom: 22px; }
+    .q-block { border-top: 1px solid #DCD5CA; padding: 18px 0; }
+    .q-num { font-size: 12px; font-weight: 700; color: #5E5A54; margin-bottom: 4px; }
+    .q-title { font-size: 17px; font-weight: 600; color: #1F1E1C; margin-bottom: 12px; }
     .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .opt {
       appearance: none;
       background: #FFFFFF;
-      border: 1.5px solid #CBD5E1;
+      border: 1.5px solid #DCD5CA;
       border-radius: 6px;
       padding: 13px 12px;
       font-size: 15px;
       font-weight: 600;
-      color: #141414;
+      color: #1F1E1C;
       cursor: pointer;
       text-align: center;
       transition: border-color .15s, background .15s, color .15s;
     }
     .opt.selected {
-      background: #002060;
-      border-color: #002060;
+      background: #3A5338;
+      border-color: #3A5338;
       color: #FFFFFF;
     }
     .submit-btn {
@@ -47,58 +47,55 @@
       padding: 15px 18px;
       border: none;
       border-radius: 6px;
-      background: #C00000;
+      background: #3A5338;
       color: #FFFFFF;
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
     }
-    .submit-btn:disabled { background: #CBD5E1; color: #64748B; cursor: not-allowed; }
-    .err { color: #C00000; font-size: 13px; margin-top: 10px; display: none; }
+    .submit-btn:disabled { background: #DCD5CA; color: #5E5A54; cursor: not-allowed; }
+    .err { color: #3A5338; font-size: 13px; margin-top: 10px; display: none; font-weight: 600; }
     #results-view { display: none; }
     .done-badge {
       display: inline-block;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
-      color: #002060;
-      border-left: 3px solid #C00000;
+      color: #3A5338;
+      border-left: 3px solid #3A5338;
       padding-left: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     .metric { margin-bottom: 16px; }
-    .metric-head { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
-    .bar-bg { height: 10px; background: #E5E7EB; border-radius: 2px; overflow: hidden; }
-    .bar-fill { height: 100%; background: #002060; width: 0%; transition: width .35s ease; }
-    .bar-fill.crimson { background: #C00000; }
-    .stack-bar { display: flex; height: 12px; border-radius: 2px; overflow: hidden; background: #E5E7EB; margin-top: 6px; }
-    .stack-legend { display: flex; flex-wrap: wrap; gap: 10px 14px; font-size: 12px; color: #475569; margin-top: 8px; }
+    .metric-head { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #1F1E1C; }
+    .bar-bg { height: 12px; background: #EAE4DA; border-radius: 2px; overflow: hidden; }
+    .bar-fill { height: 100%; background: #3A5338; width: 0%; transition: width .35s ease; }
+    .bar-fill.mid { background: #6F876B; }
+    .stack-bar { display: flex; height: 14px; border-radius: 2px; overflow: hidden; background: #EAE4DA; margin-top: 6px; }
+    .stack-legend { display: flex; flex-wrap: wrap; gap: 10px 14px; font-size: 12px; color: #5E5A54; margin-top: 8px; }
     .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
     .insight {
       margin-top: 18px;
       padding: 14px 16px;
-      background: #FFFFFF;
-      border-left: 3px solid #002060;
-      border-top: 1px solid #E5E7EB;
-      border-right: 1px solid #E5E7EB;
-      border-bottom: 1px solid #E5E7EB;
+      background: #F1ECE4;
+      border-left: 3px solid #3A5338;
       font-size: 14px;
-      color: #141414;
+      color: #1F1E1C;
     }
-    .insight strong { color: #002060; }
-    .foot { margin-top: 26px; padding-top: 14px; border-top: 1px solid #E5E7EB; font-size: 12px; color: #64748B; display: flex; justify-content: space-between; }
+    .insight strong { color: #3A5338; }
+    .foot { margin-top: 26px; padding-top: 14px; border-top: 1px solid #DCD5CA; font-size: 12px; color: #5E5A54; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="top-rule"></div>
-    <div class="kicker">Ekip 11 · Bilgisayara Giriş (YBS)</div>
+    <div class="kicker">Ekip 11, Bilgisayara Giriş (YBS)</div>
     <h1>Canlı Sınıf Anketi</h1>
-    <p class="sub">Dijital Oyun ve E-Spor sunumu — 3 hızlı soru (yaklaşık 10 saniye).</p>
+    <p class="sub">Dijital Oyun ve E-Spor sunumu: 3 hızlı soru (yaklaşık 10 saniye).</p>
 
     <div id="vote-view">
       <div class="q-block">
         <div class="q-num">SORU 1 / 3</div>
-        <div class="q-title">Son 1 haftada dijital oyun oynadın mı?</div>
+        <div class="q-title">Son 1 haftada dijital oyun oynadınız mı?</div>
         <div class="opts">
           <button type="button" class="opt" data-q="q1" data-v="1">Evet</button>
           <button type="button" class="opt" data-q="q1" data-v="0">Hayır</button>
@@ -107,7 +104,7 @@
 
       <div class="q-block">
         <div class="q-num">SORU 2 / 3</div>
-        <div class="q-title">E-spor maçı veya oyun yayını izliyor musun?</div>
+        <div class="q-title">E-spor maçı veya oyun yayını izler misiniz?</div>
         <div class="opts">
           <button type="button" class="opt" data-q="q2" data-v="1">Evet</button>
           <button type="button" class="opt" data-q="q2" data-v="0">Hayır</button>
@@ -116,7 +113,7 @@
 
       <div class="q-block">
         <div class="q-num">SORU 3 / 3</div>
-        <div class="q-title">En sık hangi platformda oynuyorsun?</div>
+        <div class="q-title">En sık hangi platformda oynarsınız?</div>
         <div class="opts">
           <button type="button" class="opt" data-q="plat" data-v="mobil">Mobil</button>
           <button type="button" class="opt" data-q="plat" data-v="pc">Bilgisayar (PC)</button>
@@ -130,31 +127,31 @@
     </div>
 
     <div id="results-view">
-      <div class="done-badge">Yanıtın canlı analize eklendi · <span id="res-total">0</span> katılımcı</div>
+      <div class="done-badge">Yanıtınız canlı analize eklendi (<span id="res-total">0</span> katılımcı)</div>
 
       <div class="metric">
-        <div class="metric-head"><span>Son hafta oyun oynayanlar</span><span id="res-q1">%0</span></div>
+        <div class="metric-head"><span>Son 1 haftada oyun oynayanlar</span><span id="res-q1">%0</span></div>
         <div class="bar-bg"><div id="bar-q1" class="bar-fill"></div></div>
       </div>
 
       <div class="metric">
-        <div class="metric-head"><span>E-spor / oyun yayını izleyenler</span><span id="res-q2">%0</span></div>
-        <div class="bar-bg"><div id="bar-q2" class="bar-fill crimson"></div></div>
+        <div class="metric-head"><span>E-spor veya oyun yayını izleyenler</span><span id="res-q2">%0</span></div>
+        <div class="bar-bg"><div id="bar-q2" class="bar-fill mid"></div></div>
       </div>
 
       <div class="metric">
-        <div class="metric-head"><span>Platform dağılımı</span><span id="res-top-plat">—</span></div>
+        <div class="metric-head"><span>Platform dağılımı</span><span id="res-top-plat">Bekleniyor</span></div>
         <div class="stack-bar">
-          <div id="st-mobil" style="background:#002060; width:0%;"></div>
-          <div id="st-pc" style="background:#C00000; width:0%;"></div>
-          <div id="st-konsol" style="background:#64748B; width:0%;"></div>
-          <div id="st-yok" style="background:#CBD5E1; width:0%;"></div>
+          <div id="st-mobil" style="background:#3A5338; width:0%;"></div>
+          <div id="st-pc" style="background:#6F876B; width:0%;"></div>
+          <div id="st-konsol" style="background:#9A9185; width:0%;"></div>
+          <div id="st-yok" style="background:#DCD5CA; width:0%;"></div>
         </div>
         <div class="stack-legend">
-          <span><i class="dot" style="background:#002060"></i>Mobil <strong id="lg-mobil">%0</strong></span>
-          <span><i class="dot" style="background:#C00000"></i>PC <strong id="lg-pc">%0</strong></span>
-          <span><i class="dot" style="background:#64748B"></i>Konsol <strong id="lg-konsol">%0</strong></span>
-          <span><i class="dot" style="background:#CBD5E1"></i>Yok <strong id="lg-yok">%0</strong></span>
+          <span><i class="dot" style="background:#3A5338"></i>Mobil <strong id="lg-mobil">%0</strong></span>
+          <span><i class="dot" style="background:#6F876B"></i>PC <strong id="lg-pc">%0</strong></span>
+          <span><i class="dot" style="background:#9A9185"></i>Konsol <strong id="lg-konsol">%0</strong></span>
+          <span><i class="dot" style="background:#DCD5CA"></i>Oynamıyor <strong id="lg-yok">%0</strong></span>
         </div>
       </div>
 
@@ -162,8 +159,8 @@
     </div>
 
     <div class="foot">
-      <span>Atatürk Üniversitesi İİBF · YBS</span>
-      <span>Gönüllü ve anonim · Kişisel veri toplanmaz</span>
+      <span>Atatürk Üniversitesi İİBF, YBS</span>
+      <span>Gönüllü ve anonim, kişisel veri toplanmaz</span>
     </div>
   </div>
 
@@ -207,14 +204,14 @@
         const pp = Math.round((stats.pc / players) * 100);
         const pk = Math.round((stats.konsol / players) * 100);
         if (pm >= pp && pm >= pk) {
-          platNote = ' Oynayanlarda Mobil %' + pm + ' ile lider (küresel pazar payı %49).';
+          platNote = ' Oynayanlarda Mobil %' + pm + ' ile ilk sırada (küresel pazar payı %49).';
         } else if (pp >= pm && pp >= pk) {
-          platNote = ' Oynayanlarda PC %' + pp + ' ile öne çıkıyor (küresel mobil trendinden ayrışıyor).';
+          platNote = ' Oynayanlarda PC %' + pp + ' ile ilk sırada (küresel %49 mobil eğiliminden ayrışıyor).';
         } else {
           platNote = ' Oynayanlarda Konsol %' + pk + ' ile ilk sırada.';
         }
       }
-      return '<strong>Canlı Sınıf Özeti (' + stats.n + ' kişi):</strong> Katılımcıların %' + p1 + '\'i son hafta oyun oynadı, %' + p2 + '\'si e-spor veya yayın izliyor.' + platNote;
+      return '<strong>Canlı Sınıf Özeti (' + stats.n + ' katılımcı):</strong> Katılımcıların %' + p1 + '\'i son hafta oyun oynadı, %' + p2 + '\'si e-spor veya yayın izliyor.' + platNote;
     }
 
     function renderStats(votesMap) {
@@ -238,7 +235,7 @@
       });
       const names = { mobil: 'Mobil', pc: 'PC', konsol: 'Konsol', yok: 'Oynamıyorum' };
       const top = ['mobil', 'pc', 'konsol', 'yok'].sort((a, b) => s[b] - s[a])[0];
-      document.getElementById('res-top-plat').textContent = s.n ? names[top] + ' önde' : '—';
+      document.getElementById('res-top-plat').textContent = s.n ? names[top] + ' önde' : 'Bekleniyor';
       document.getElementById('res-insight').innerHTML = buildInsight(s);
     }
 

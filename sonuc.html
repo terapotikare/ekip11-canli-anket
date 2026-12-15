@@ -3,44 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ekip 11 · Canlı Sınıf Anket Sonuçları</title>
+  <title>Ekip 11, Canlı Sınıf Anket Sonuçları</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Segoe UI", Calibri, Arial, sans-serif;
-      background: #FAF9F6;
-      color: #141414;
+      background: #FAF8F5;
+      color: #1F1E1C;
       min-height: 100vh;
       padding: 28px 40px;
     }
     .wrap { max-width: 1120px; margin: 0 auto; }
-    .top-rule { height: 4px; background: #002060; margin-bottom: 24px; }
-    .header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid #DFE3E8; padding-bottom: 16px; margin-bottom: 28px; gap: 16px; flex-wrap: wrap; }
-    .kicker { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #C00000; margin-bottom: 4px; }
-    h1 { font-size: 32px; font-weight: 700; color: #002060; }
-    .status { font-size: 15px; font-weight: 600; color: #002060; display: flex; align-items: center; gap: 10px; }
-    .pulse { width: 10px; height: 10px; border-radius: 50%; background: #16A34A; display: inline-block; }
+    .top-rule { height: 4px; background: #3A5338; margin-bottom: 24px; }
+    .header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid #DCD5CA; padding-bottom: 16px; margin-bottom: 28px; gap: 16px; flex-wrap: wrap; }
+    .kicker { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #3A5338; margin-bottom: 4px; }
+    h1 { font-size: 32px; font-weight: 700; color: #1F1E1C; }
+    .status { font-size: 16px; font-weight: 700; color: #3A5338; display: flex; align-items: center; gap: 10px; }
+    .pulse { width: 10px; height: 10px; border-radius: 50%; background: #3A5338; display: inline-block; }
     .grid { display: grid; grid-template-columns: 320px 1fr; gap: 44px; align-items: start; }
-    .qr-col { border-right: 1px solid #DFE3E8; padding-right: 36px; text-align: center; }
-    .qr-col img { width: 250px; height: 250px; display: block; margin: 0 auto 14px; border: 1px solid #DFE3E8; background: #FFFFFF; padding: 10px; }
-    .qr-url { font-size: 13px; font-weight: 600; color: #002060; word-break: break-all; margin-bottom: 8px; }
-    .qr-hint { font-size: 14px; color: #5C6470; }
-    .metric { margin-bottom: 24px; }
+    .qr-col { border-right: 1px solid #DCD5CA; padding-right: 36px; text-align: center; }
+    .qr-col img { width: 248px; height: 248px; display: block; margin: 0 auto 14px; border: 1px solid #DCD5CA; background: #FFFFFF; padding: 10px; }
+    .qr-url { font-size: 13px; font-weight: 600; color: #1F1E1C; word-break: break-all; margin-bottom: 8px; }
+    .qr-hint { font-size: 14px; color: #5E5A54; }
+    .metric { margin-bottom: 26px; }
     .metric-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
-    .metric-label { font-size: 19px; font-weight: 600; color: #141414; }
-    .metric-val { font-size: 26px; font-weight: 700; color: #002060; }
-    .metric-val.crimson { color: #C00000; }
-    .bar-bg { height: 14px; background: #E5E7EB; border-radius: 2px; overflow: hidden; }
-    .bar-fill { height: 100%; background: #002060; width: 0%; transition: width .35s ease; }
-    .bar-fill.crimson { background: #C00000; }
-    .stack-bar { display: flex; height: 16px; border-radius: 2px; overflow: hidden; background: #E5E7EB; margin-top: 8px; }
-    .legend { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 10px; font-size: 15px; color: #475569; }
+    .metric-label { font-size: 19px; font-weight: 600; color: #1F1E1C; }
+    .metric-val { font-size: 26px; font-weight: 700; color: #3A5338; }
+    .bar-bg { height: 18px; background: #EAE4DA; border-radius: 2px; overflow: hidden; }
+    .bar-fill { height: 100%; background: #3A5338; width: 0%; transition: width .35s ease; }
+    .bar-fill.mid { background: #6F876B; }
+    .stack-bar { display: flex; height: 20px; border-radius: 2px; overflow: hidden; background: #EAE4DA; margin-top: 8px; }
+    .legend { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 10px; font-size: 15px; color: #5E5A54; }
     .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
-    .insight { margin-top: 26px; padding: 18px 22px; background: #FFFFFF; border-left: 4px solid #C00000; border-top: 1px solid #DFE3E8; border-right: 1px solid #DFE3E8; border-bottom: 1px solid #DFE3E8; font-size: 18px; line-height: 1.5; }
-    .controls { margin-top: 24px; display: flex; gap: 10px; }
-    button { font-family: inherit; font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 4px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #141414; cursor: pointer; }
-    button:hover { border-color: #002060; color: #002060; }
-    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } .qr-col { border-right: none; border-bottom: 1px solid #DFE3E8; padding: 0 0 24px; } }
+    .insight { margin-top: 26px; padding: 18px 22px; background: #F1ECE4; border-left: 4px solid #3A5338; font-size: 18px; line-height: 1.5; color: #1F1E1C; }
+    .insight strong { color: #3A5338; }
+    .controls { margin-top: 22px; display: flex; gap: 10px; }
+    button { font-family: inherit; font-size: 13px; font-weight: 600; padding: 8px 15px; border-radius: 4px; border: 1px solid #C4BCB0; background: #FAF8F5; color: #1F1E1C; cursor: pointer; }
+    button:hover { border-color: #3A5338; color: #3A5338; background: #F1ECE4; }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } .qr-col { border-right: none; border-bottom: 1px solid #DCD5CA; padding: 0 0 24px; } }
   </style>
 </head>
 <body>
@@ -48,7 +48,7 @@
     <div class="top-rule"></div>
     <div class="header">
       <div>
-        <div class="kicker">Ekip 11 · Dijital Oyun ve E-Spor</div>
+        <div class="kicker">Ekip 11, Dijital Oyun ve E-Spor</div>
         <h1>Canlı Sınıf Anket Analizi</h1>
       </div>
       <div class="status"><span class="pulse"></span> <span id="live-count">0 yanıt</span></div>
@@ -58,7 +58,7 @@
       <div class="qr-col">
         <img src="anket_qr.png" alt="Canlı Anket QR Kodu" />
         <div class="qr-url">terapotikare.github.io/ekip11-canli-anket</div>
-        <div class="qr-hint">Katılım gönüllü ve anonimdir; kişisel veri toplanmaz.</div>
+        <div class="qr-hint">Katılım gönüllü ve anonimdir, kişisel veri toplanmaz.</div>
         <div class="controls" style="justify-content:center;">
           <button onclick="sendReset()">Oturumu Sıfırla</button>
         </div>
@@ -76,32 +76,32 @@
         <div class="metric">
           <div class="metric-head">
             <span class="metric-label">E-spor maçı veya oyun yayını izleyenler</span>
-            <span class="metric-val crimson" id="v-q2">%0</span>
+            <span class="metric-val" id="v-q2">%0</span>
           </div>
-          <div class="bar-bg"><div class="bar-fill crimson" id="b-q2"></div></div>
+          <div class="bar-bg"><div class="bar-fill mid" id="b-q2"></div></div>
         </div>
 
         <div class="metric">
           <div class="metric-head">
             <span class="metric-label">Tercih edilen oyun platformu</span>
-            <span style="font-size:17px; font-weight:700; color:#5C6470;" id="v-plat">Bekleniyor</span>
+            <span style="font-size:17px; font-weight:700; color:#5E5A54;" id="v-plat">Bekleniyor</span>
           </div>
           <div class="stack-bar">
-            <div id="s-mobil" style="background:#002060; width:0%;"></div>
-            <div id="s-pc" style="background:#C00000; width:0%;"></div>
-            <div id="s-konsol" style="background:#64748B; width:0%;"></div>
-            <div id="s-yok" style="background:#CBD5E1; width:0%;"></div>
+            <div id="s-mobil" style="background:#3A5338; width:0%;"></div>
+            <div id="s-pc" style="background:#6F876B; width:0%;"></div>
+            <div id="s-konsol" style="background:#9A9185; width:0%;"></div>
+            <div id="s-yok" style="background:#DCD5CA; width:0%;"></div>
           </div>
           <div class="legend">
-            <span><i class="dot" style="background:#002060"></i>Mobil <strong id="l-mobil">%0</strong></span>
-            <span><i class="dot" style="background:#C00000"></i>PC <strong id="l-pc">%0</strong></span>
-            <span><i class="dot" style="background:#64748B"></i>Konsol <strong id="l-konsol">%0</strong></span>
-            <span><i class="dot" style="background:#CBD5E1"></i>Oynamıyor <strong id="l-yok">%0</strong></span>
+            <span><i class="dot" style="background:#3A5338"></i>Mobil <strong id="l-mobil">%0</strong></span>
+            <span><i class="dot" style="background:#6F876B"></i>PC <strong id="l-pc">%0</strong></span>
+            <span><i class="dot" style="background:#9A9185"></i>Konsol <strong id="l-konsol">%0</strong></span>
+            <span><i class="dot" style="background:#DCD5CA"></i>Oynamıyor <strong id="l-yok">%0</strong></span>
           </div>
         </div>
 
         <div class="insight" id="insight-box">
-          QR kodu taratın — yanıtlar geldikçe sınıfın oyun ve e-spor profili burada otomatik analiz edilecektir.
+          QR kodu okutun: yanıtlar geldikçe sınıfın oyun ve e-spor profili burada otomatik analiz edilecektir.
         </div>
       </div>
     </div>
@@ -136,7 +136,7 @@
       const players = s.mobil + s.pc + s.konsol;
       if (s.n === 0) {
         document.getElementById('v-plat').textContent = 'Bekleniyor';
-        document.getElementById('insight-box').textContent = 'QR kodu taratın — yanıtlar geldikçe sınıfın oyun ve e-spor profili burada otomatik analiz edilecektir.';
+        document.getElementById('insight-box').textContent = 'QR kodu okutun: yanıtlar geldikçe sınıfın oyun ve e-spor profili burada otomatik analiz edilecektir.';
         return;
       }
       const pm = players ? Math.round((s.mobil / players) * 100) : 0;
@@ -148,7 +148,7 @@
       else if (pk > pm && pk > pp) { lead = 'Konsol %' + pk; comp = 'küresel %28 konsol payının üzerinde'; }
       document.getElementById('v-plat').textContent = players ? (lead + ' lider') : 'Oyuncu yok';
       document.getElementById('insight-box').innerHTML =
-        '<strong>Otomatik Sınıf Analizi (' + s.n + ' kişi):</strong> Sınıfımızın <strong>%' + pct(s.q1) + '</strong>\'i aktif oyuncu, <strong>%' + pct(s.q2) + '</strong>\'si e-spor/yayın izleyicisi.' +
+        '<strong>Otomatik Sınıf Analizi (' + s.n + ' katılımcı):</strong> Sınıfımızın <strong>%' + pct(s.q1) + '</strong>\'i aktif oyuncu, <strong>%' + pct(s.q2) + '</strong>\'si e-spor/yayın izleyicisi.' +
         (players ? (' Oyuncular arasında <strong>' + lead + '</strong> ile ilk sırada (' + comp + ').') : '');
     }
 
@@ -187,21 +187,6 @@
       votes.clear();
       render();
       try { await fetch(NTFY_URL, { method: 'POST', body: JSON.stringify({ type: 'reset', ts }) }); } catch (e) {}
-    }
-
-    function addDemo() {
-      const samples = [
-        { q1: 1, q2: 1, plat: 'mobil' },
-        { q1: 1, q2: 1, plat: 'pc' },
-        { q1: 1, q2: 0, plat: 'mobil' },
-        { q1: 0, q2: 0, plat: 'yok' },
-        { q1: 1, q2: 1, plat: 'konsol' },
-      ];
-      samples.forEach((s, i) => {
-        const id = 'demo_' + Date.now() + '_' + i;
-        votes.set(id, { type: 'vote', id, ...s, ts: Date.now() });
-      });
-      render();
     }
 
     startLive();
