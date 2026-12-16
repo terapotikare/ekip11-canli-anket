@@ -8,39 +8,39 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Segoe UI", Calibri, Arial, sans-serif;
-      background: #FAF8F5;
-      color: #1F1E1C;
+      background: #FCFBF9;
+      color: #111110;
       min-height: 100vh;
       padding: 28px 40px;
     }
     .wrap { max-width: 1120px; margin: 0 auto; }
-    .top-rule { height: 4px; background: #3A5338; margin-bottom: 24px; }
-    .header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid #DCD5CA; padding-bottom: 16px; margin-bottom: 28px; gap: 16px; flex-wrap: wrap; }
-    .kicker { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #3A5338; margin-bottom: 4px; }
-    h1 { font-size: 32px; font-weight: 700; color: #1F1E1C; }
-    .status { font-size: 16px; font-weight: 700; color: #3A5338; display: flex; align-items: center; gap: 10px; }
-    .pulse { width: 10px; height: 10px; border-radius: 50%; background: #3A5338; display: inline-block; }
+    .top-rule { height: 4px; background: #214023; margin-bottom: 24px; }
+    .header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid #BAB2A6; padding-bottom: 16px; margin-bottom: 28px; gap: 16px; flex-wrap: wrap; }
+    .kicker { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #214023; margin-bottom: 4px; }
+    h1 { font-size: 32px; font-weight: 700; color: #111110; }
+    .status { font-size: 16px; font-weight: 700; color: #214023; display: flex; align-items: center; gap: 10px; }
+    .pulse { width: 10px; height: 10px; border-radius: 50%; background: #214023; display: inline-block; }
     .grid { display: grid; grid-template-columns: 320px 1fr; gap: 44px; align-items: start; }
-    .qr-col { border-right: 1px solid #DCD5CA; padding-right: 36px; text-align: center; }
-    .qr-col img { width: 248px; height: 248px; display: block; margin: 0 auto 14px; border: 1px solid #DCD5CA; background: #FFFFFF; padding: 10px; }
-    .qr-url { font-size: 13px; font-weight: 600; color: #1F1E1C; word-break: break-all; margin-bottom: 8px; }
-    .qr-hint { font-size: 14px; color: #5E5A54; }
+    .qr-col { border-right: 1px solid #BAB2A6; padding-right: 36px; text-align: center; }
+    .qr-col img { width: 248px; height: 248px; display: block; margin: 0 auto 14px; border: 1px solid #BAB2A6; background: #FFFFFF; padding: 10px; }
+    .qr-url { font-size: 13px; font-weight: 600; color: #111110; word-break: break-all; margin-bottom: 8px; }
+    .qr-hint { font-size: 14px; color: #46423C; }
     .metric { margin-bottom: 26px; }
     .metric-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
-    .metric-label { font-size: 19px; font-weight: 600; color: #1F1E1C; }
-    .metric-val { font-size: 26px; font-weight: 700; color: #3A5338; }
-    .bar-bg { height: 18px; background: #EAE4DA; border-radius: 2px; overflow: hidden; }
-    .bar-fill { height: 100%; background: #3A5338; width: 0%; transition: width .35s ease; }
-    .bar-fill.mid { background: #6F876B; }
-    .stack-bar { display: flex; height: 20px; border-radius: 2px; overflow: hidden; background: #EAE4DA; margin-top: 8px; }
-    .legend { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 10px; font-size: 15px; color: #5E5A54; }
+    .metric-label { font-size: 19px; font-weight: 600; color: #111110; }
+    .metric-val { font-size: 26px; font-weight: 700; color: #214023; }
+    .bar-bg { height: 18px; background: #DFD8CC; border-radius: 2px; overflow: hidden; }
+    .bar-fill { height: 100%; background: #214023; width: 0%; transition: width .35s ease; }
+    .bar-fill.mid { background: #466946; }
+    .stack-bar { display: flex; height: 20px; border-radius: 2px; overflow: hidden; background: #DFD8CC; margin-top: 8px; }
+    .legend { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 10px; font-size: 15px; color: #46423C; }
     .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
-    .insight { margin-top: 26px; padding: 18px 22px; background: #F1ECE4; border-left: 4px solid #3A5338; font-size: 18px; line-height: 1.5; color: #1F1E1C; }
-    .insight strong { color: #3A5338; }
+    .insight { margin-top: 26px; padding: 18px 22px; background: #EEE8DE; border-left: 4px solid #214023; font-size: 18px; line-height: 1.5; color: #111110; }
+    .insight strong { color: #214023; }
     .controls { margin-top: 22px; display: flex; gap: 10px; }
-    button { font-family: inherit; font-size: 13px; font-weight: 600; padding: 8px 15px; border-radius: 4px; border: 1px solid #C4BCB0; background: #FAF8F5; color: #1F1E1C; cursor: pointer; }
-    button:hover { border-color: #3A5338; color: #3A5338; background: #F1ECE4; }
-    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } .qr-col { border-right: none; border-bottom: 1px solid #DCD5CA; padding: 0 0 24px; } }
+    button { font-family: inherit; font-size: 13px; font-weight: 600; padding: 8px 15px; border-radius: 4px; border: 1px solid #6D665C; background: #FCFBF9; color: #111110; cursor: pointer; }
+    button:hover { border-color: #214023; color: #214023; background: #EEE8DE; }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } .qr-col { border-right: none; border-bottom: 1px solid #BAB2A6; padding: 0 0 24px; } }
   </style>
 </head>
 <body>
@@ -58,13 +58,25 @@
       <div class="qr-col">
         <img src="anket_qr.png" alt="Canlı Anket QR Kodu" />
         <div class="qr-url">terapotikare.github.io/ekip11-canli-anket</div>
-        <div class="qr-hint">Katılım gönüllü ve anonimdir, kişisel veri toplanmaz.</div>
-        <div class="controls" style="justify-content:center;">
+        <div class="qr-hint">Katılım gönüllü ve anonimdir. İnternet zayıfsa el kaldırma girişini kullanabilirsiniz.</div>
+        <div class="controls" style="justify-content:center; flex-wrap:wrap;">
+          <button id="m-toggle" onclick="toggleManual()" style="background:#214023; color:#FFFFFF; border-color:#214023;">El Kaldırma Girişi</button>
           <button onclick="sendReset()">Oturumu Sıfırla</button>
         </div>
       </div>
 
       <div>
+        <div id="manual-box" style="display:none; background:#EEE8DE; border:1px solid #BAB2A6; padding:12px 16px; border-radius:4px; margin-bottom:20px;">
+          <div style="font-size:13px; font-weight:700; color:#214023; margin-bottom:8px;">İnternetsiz Yedek (El Kaldırma Sayıları)</div>
+          <div style="display:grid; grid-template-columns:repeat(6, 1fr); gap:8px;">
+            <label style="font-size:12px; font-weight:600;">Katılımcı<input id="m-n" type="number" min="1" value="35" oninput="applyManual()" style="width:100%; padding:5px; margin-top:3px; border:1px solid #BAB2A6;"></label>
+            <label style="font-size:12px; font-weight:600;">Oynayan<input id="m-q1" type="number" min="0" value="26" oninput="applyManual()" style="width:100%; padding:5px; margin-top:3px; border:1px solid #BAB2A6;"></label>
+            <label style="font-size:12px; font-weight:600;">İzleyen<input id="m-q2" type="number" min="0" value="18" oninput="applyManual()" style="width:100%; padding:5px; margin-top:3px; border:1px solid #BAB2A6;"></label>
+            <label style="font-size:12px; font-weight:600;">Mobil<input id="m-m" type="number" min="0" value="16" oninput="applyManual()" style="width:100%; padding:5px; margin-top:3px; border:1px solid #BAB2A6;"></label>
+            <label style="font-size:12px; font-weight:600;">PC<input id="m-p" type="number" min="0" value="10" oninput="applyManual()" style="width:100%; padding:5px; margin-top:3px; border:1px solid #BAB2A6;"></label>
+            <label style="font-size:12px; font-weight:600;">Konsol<input id="m-k" type="number" min="0" value="4" oninput="applyManual()" style="width:100%; padding:5px; margin-top:3px; border:1px solid #BAB2A6;"></label>
+          </div>
+        </div>
         <div class="metric">
           <div class="metric-head">
             <span class="metric-label">Son 1 haftada dijital oyun oynayanlar</span>
@@ -84,19 +96,19 @@
         <div class="metric">
           <div class="metric-head">
             <span class="metric-label">Tercih edilen oyun platformu</span>
-            <span style="font-size:17px; font-weight:700; color:#5E5A54;" id="v-plat">Bekleniyor</span>
+            <span style="font-size:17px; font-weight:700; color:#46423C;" id="v-plat">Bekleniyor</span>
           </div>
           <div class="stack-bar">
-            <div id="s-mobil" style="background:#3A5338; width:0%;"></div>
-            <div id="s-pc" style="background:#6F876B; width:0%;"></div>
+            <div id="s-mobil" style="background:#214023; width:0%;"></div>
+            <div id="s-pc" style="background:#466946; width:0%;"></div>
             <div id="s-konsol" style="background:#9A9185; width:0%;"></div>
-            <div id="s-yok" style="background:#DCD5CA; width:0%;"></div>
+            <div id="s-yok" style="background:#BAB2A6; width:0%;"></div>
           </div>
           <div class="legend">
-            <span><i class="dot" style="background:#3A5338"></i>Mobil <strong id="l-mobil">%0</strong></span>
-            <span><i class="dot" style="background:#6F876B"></i>PC <strong id="l-pc">%0</strong></span>
+            <span><i class="dot" style="background:#214023"></i>Mobil <strong id="l-mobil">%0</strong></span>
+            <span><i class="dot" style="background:#466946"></i>PC <strong id="l-pc">%0</strong></span>
             <span><i class="dot" style="background:#9A9185"></i>Konsol <strong id="l-konsol">%0</strong></span>
-            <span><i class="dot" style="background:#DCD5CA"></i>Oynamıyor <strong id="l-yok">%0</strong></span>
+            <span><i class="dot" style="background:#BAB2A6"></i>Oynamıyor <strong id="l-yok">%0</strong></span>
           </div>
         </div>
 
@@ -112,24 +124,20 @@
     const TOPIC = params.get('oda') || 'atauni-ybs-ekip11-espor-2026';
     const NTFY_URL = 'https://ntfy.sh/' + encodeURIComponent(TOPIC);
     let resetTs = 0;
+    let manualMode = false;
     const votes = new Map();
 
-    function render() {
-      const vals = Array.from(votes.values()).filter((v) => (v.ts || 0) >= resetTs);
-      const s = { n: vals.length, q1: 0, q2: 0, mobil: 0, pc: 0, konsol: 0, yok: 0 };
-      vals.forEach((v) => {
-        if (Number(v.q1) === 1) s.q1++;
-        if (Number(v.q2) === 1) s.q2++;
-        if (s[v.plat] !== undefined) s[v.plat]++;
-      });
+    function paintStats(s, suffix) {
       const pct = (c) => (s.n ? Math.round((c / s.n) * 100) : 0);
-      document.getElementById('live-count').textContent = s.n + ' yanıt';
+      const ptot = Math.max(s.n, s.mobil + s.pc + s.konsol + s.yok);
+      const ppct = (c) => (ptot ? Math.round((c / ptot) * 100) : 0);
+      document.getElementById('live-count').textContent = s.n + ' yanıt' + (suffix ? ' (' + suffix + ')' : '');
       document.getElementById('v-q1').textContent = '%' + pct(s.q1);
       document.getElementById('v-q2').textContent = '%' + pct(s.q2);
       document.getElementById('b-q1').style.width = pct(s.q1) + '%';
       document.getElementById('b-q2').style.width = pct(s.q2) + '%';
       ['mobil', 'pc', 'konsol', 'yok'].forEach((k) => {
-        const p = pct(s[k]);
+        const p = ppct(s[k]);
         document.getElementById('s-' + k).style.width = p + '%';
         document.getElementById('l-' + k).textContent = '%' + p;
       });
@@ -150,6 +158,37 @@
       document.getElementById('insight-box').innerHTML =
         '<strong>Otomatik Sınıf Analizi (' + s.n + ' katılımcı):</strong> Sınıfımızın <strong>%' + pct(s.q1) + '</strong>\'i aktif oyuncu, <strong>%' + pct(s.q2) + '</strong>\'si e-spor/yayın izleyicisi.' +
         (players ? (' Oyuncular arasında <strong>' + lead + '</strong> ile ilk sırada (' + comp + ').') : '');
+    }
+
+    function render() {
+      if (manualMode) return;
+      const vals = Array.from(votes.values()).filter((v) => (v.ts || 0) >= resetTs);
+      const s = { n: vals.length, q1: 0, q2: 0, mobil: 0, pc: 0, konsol: 0, yok: 0 };
+      vals.forEach((v) => {
+        if (Number(v.q1) === 1) s.q1++;
+        if (Number(v.q2) === 1) s.q2++;
+        if (s[v.plat] !== undefined) s[v.plat]++;
+      });
+      paintStats(s, '');
+    }
+
+    function toggleManual() {
+      manualMode = !manualMode;
+      document.getElementById('manual-box').style.display = manualMode ? 'block' : 'none';
+      document.getElementById('m-toggle').textContent = manualMode ? 'QR Moduna Dön' : 'El Kaldırma Girişi';
+      if (manualMode) applyManual();
+      else render();
+    }
+
+    function applyManual() {
+      if (!manualMode) return;
+      const gv = (id) => Math.max(0, parseInt((document.getElementById(id) || {}).value || '0', 10) || 0);
+      const n = Math.max(1, gv('m-n'));
+      const q1 = Math.min(n, gv('m-q1'));
+      const q2 = Math.min(n, gv('m-q2'));
+      const mobil = gv('m-m'), pc = gv('m-p'), konsol = gv('m-k');
+      const yok = Math.max(0, n - mobil - pc - konsol);
+      paintStats({ n, q1, q2, mobil, pc, konsol, yok }, 'El Kaldırma');
     }
 
     function handlePayload(raw) {

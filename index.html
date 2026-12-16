@@ -8,37 +8,37 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: #FAF8F5;
-      color: #1F1E1C;
+      background: #FCFBF9;
+      color: #111110;
       min-height: 100vh;
       padding: 20px 16px 40px;
       line-height: 1.48;
     }
     .wrap { max-width: 480px; margin: 0 auto; }
-    .top-rule { height: 4px; width: 100%; background: #3A5338; margin-bottom: 18px; }
-    .kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #3A5338; margin-bottom: 6px; }
-    h1 { font-size: 27px; font-weight: 700; color: #1F1E1C; line-height: 1.18; margin-bottom: 6px; }
-    .sub { font-size: 14px; color: #5E5A54; margin-bottom: 22px; }
-    .q-block { border-top: 1px solid #DCD5CA; padding: 18px 0; }
-    .q-num { font-size: 12px; font-weight: 700; color: #5E5A54; margin-bottom: 4px; }
-    .q-title { font-size: 17px; font-weight: 600; color: #1F1E1C; margin-bottom: 12px; }
+    .top-rule { height: 4px; width: 100%; background: #214023; margin-bottom: 18px; }
+    .kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #214023; margin-bottom: 6px; }
+    h1 { font-size: 27px; font-weight: 700; color: #111110; line-height: 1.18; margin-bottom: 6px; }
+    .sub { font-size: 14px; color: #46423C; margin-bottom: 22px; }
+    .q-block { border-top: 1px solid #BAB2A6; padding: 18px 0; }
+    .q-num { font-size: 12px; font-weight: 700; color: #46423C; margin-bottom: 4px; }
+    .q-title { font-size: 17px; font-weight: 600; color: #111110; margin-bottom: 12px; }
     .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .opt {
       appearance: none;
       background: #FFFFFF;
-      border: 1.5px solid #DCD5CA;
+      border: 1.5px solid #BAB2A6;
       border-radius: 6px;
       padding: 13px 12px;
       font-size: 15px;
       font-weight: 600;
-      color: #1F1E1C;
+      color: #111110;
       cursor: pointer;
       text-align: center;
       transition: border-color .15s, background .15s, color .15s;
     }
     .opt.selected {
-      background: #3A5338;
-      border-color: #3A5338;
+      background: #214023;
+      border-color: #214023;
       color: #FFFFFF;
     }
     .submit-btn {
@@ -47,42 +47,42 @@
       padding: 15px 18px;
       border: none;
       border-radius: 6px;
-      background: #3A5338;
+      background: #214023;
       color: #FFFFFF;
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
     }
-    .submit-btn:disabled { background: #DCD5CA; color: #5E5A54; cursor: not-allowed; }
-    .err { color: #3A5338; font-size: 13px; margin-top: 10px; display: none; font-weight: 600; }
+    .submit-btn:disabled { background: #BAB2A6; color: #46423C; cursor: not-allowed; }
+    .err { color: #214023; font-size: 13px; margin-top: 10px; display: none; font-weight: 600; }
     #results-view { display: none; }
     .done-badge {
       display: inline-block;
       font-size: 13px;
       font-weight: 700;
-      color: #3A5338;
-      border-left: 3px solid #3A5338;
+      color: #214023;
+      border-left: 3px solid #214023;
       padding-left: 10px;
       margin-bottom: 16px;
     }
     .metric { margin-bottom: 16px; }
-    .metric-head { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #1F1E1C; }
-    .bar-bg { height: 12px; background: #EAE4DA; border-radius: 2px; overflow: hidden; }
-    .bar-fill { height: 100%; background: #3A5338; width: 0%; transition: width .35s ease; }
-    .bar-fill.mid { background: #6F876B; }
-    .stack-bar { display: flex; height: 14px; border-radius: 2px; overflow: hidden; background: #EAE4DA; margin-top: 6px; }
-    .stack-legend { display: flex; flex-wrap: wrap; gap: 10px 14px; font-size: 12px; color: #5E5A54; margin-top: 8px; }
+    .metric-head { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #111110; }
+    .bar-bg { height: 12px; background: #DFD8CC; border-radius: 2px; overflow: hidden; }
+    .bar-fill { height: 100%; background: #214023; width: 0%; transition: width .35s ease; }
+    .bar-fill.mid { background: #466946; }
+    .stack-bar { display: flex; height: 14px; border-radius: 2px; overflow: hidden; background: #DFD8CC; margin-top: 6px; }
+    .stack-legend { display: flex; flex-wrap: wrap; gap: 10px 14px; font-size: 12px; color: #46423C; margin-top: 8px; }
     .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
     .insight {
       margin-top: 18px;
       padding: 14px 16px;
-      background: #F1ECE4;
-      border-left: 3px solid #3A5338;
+      background: #EEE8DE;
+      border-left: 3px solid #214023;
       font-size: 14px;
-      color: #1F1E1C;
+      color: #111110;
     }
-    .insight strong { color: #3A5338; }
-    .foot { margin-top: 26px; padding-top: 14px; border-top: 1px solid #DCD5CA; font-size: 12px; color: #5E5A54; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .insight strong { color: #214023; }
+    .foot { margin-top: 26px; padding-top: 14px; border-top: 1px solid #BAB2A6; font-size: 12px; color: #46423C; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   </style>
 </head>
 <body>
@@ -142,16 +142,16 @@
       <div class="metric">
         <div class="metric-head"><span>Platform dağılımı</span><span id="res-top-plat">Bekleniyor</span></div>
         <div class="stack-bar">
-          <div id="st-mobil" style="background:#3A5338; width:0%;"></div>
-          <div id="st-pc" style="background:#6F876B; width:0%;"></div>
+          <div id="st-mobil" style="background:#214023; width:0%;"></div>
+          <div id="st-pc" style="background:#466946; width:0%;"></div>
           <div id="st-konsol" style="background:#9A9185; width:0%;"></div>
-          <div id="st-yok" style="background:#DCD5CA; width:0%;"></div>
+          <div id="st-yok" style="background:#BAB2A6; width:0%;"></div>
         </div>
         <div class="stack-legend">
-          <span><i class="dot" style="background:#3A5338"></i>Mobil <strong id="lg-mobil">%0</strong></span>
-          <span><i class="dot" style="background:#6F876B"></i>PC <strong id="lg-pc">%0</strong></span>
+          <span><i class="dot" style="background:#214023"></i>Mobil <strong id="lg-mobil">%0</strong></span>
+          <span><i class="dot" style="background:#466946"></i>PC <strong id="lg-pc">%0</strong></span>
           <span><i class="dot" style="background:#9A9185"></i>Konsol <strong id="lg-konsol">%0</strong></span>
-          <span><i class="dot" style="background:#DCD5CA"></i>Oynamıyor <strong id="lg-yok">%0</strong></span>
+          <span><i class="dot" style="background:#BAB2A6"></i>Oynamıyor <strong id="lg-yok">%0</strong></span>
         </div>
       </div>
 
